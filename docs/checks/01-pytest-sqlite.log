@@ -1,4 +1,5 @@
-................................................................         [100%]
+........................................................................ [ 87%]
+..........                                                               [100%]
 =================================== PASSES ====================================
 =========================== short test summary info ===========================
 PASSED tests/test_cache.py::test_second_request_is_served_from_cache
@@ -15,6 +16,21 @@ PASSED tests/test_cert_coverage.py::test_ratio_rounds_half_up_not_bankers
 PASSED tests/test_cert_coverage.py::test_second_site_has_its_own_scope
 PASSED tests/test_cert_coverage.py::test_zero_denominator_returns_null_value
 PASSED tests/test_cert_coverage.py::test_ratio_helper_handles_empty_denominator
+PASSED tests/test_config.py::test_a_well_formed_document_is_accepted
+PASSED tests/test_config.py::test_an_empty_document_yields_no_caller
+PASSED tests/test_config.py::test_malformed_json_is_a_startup_error_not_a_request_error
+PASSED tests/test_config.py::test_a_document_that_is_not_an_object_is_rejected
+PASSED tests/test_config.py::test_a_short_token_key_is_rejected
+PASSED tests/test_config.py::test_a_token_key_with_separators_is_rejected
+PASSED tests/test_config.py::test_an_unknown_field_is_rejected
+PASSED tests/test_config.py::test_a_bad_scope_or_site_value_is_rejected
+PASSED tests/test_config.py::test_a_document_of_the_wrong_type_for_a_field_is_rejected
+PASSED tests/test_config.py::test_an_oversized_document_is_rejected_before_parsing
+PASSED tests/test_config.py::test_a_plaintext_token_is_never_retained_on_the_settings_object
+PASSED tests/test_config.py::test_an_unknown_or_misshapen_token_resolves_to_nothing
+PASSED tests/test_config.py::test_a_bad_cache_ttl_stops_the_process
+PASSED tests/test_config.py::test_the_two_token_sources_are_mutually_exclusive
+PASSED tests/test_config.py::test_a_token_file_is_read_when_named
 PASSED tests/test_envelope.py::test_success_envelope_shape
 PASSED tests/test_envelope.py::test_success_envelope_carries_the_six_blocks
 PASSED tests/test_envelope.py::test_error_envelope_has_a_non_zero_code_and_null_data
@@ -36,6 +52,9 @@ PASSED tests/test_no_raw_events.py::test_statement_count_is_bounded
 PASSED tests/test_no_raw_events.py::test_recorder_proves_it_can_catch_the_raw_table
 PASSED tests/test_no_raw_events.py::test_static_guard_source_never_queries_the_raw_table
 PASSED tests/test_no_raw_events.py::test_tables_in_helper_handles_quoted_and_aliased_names
+PASSED tests/test_no_raw_events.py::test_structural_view_catches_a_core_select_on_the_raw_table
+PASSED tests/test_no_raw_events.py::test_text_that_only_mentions_the_raw_table_is_not_counted
+PASSED tests/test_no_raw_events.py::test_bound_parameters_carry_no_table_name
 PASSED tests/test_openapi.py::test_fragment_documents_the_delivered_route
 PASSED tests/test_openapi.py::test_fragment_declares_all_error_statuses_and_the_six_blocks
 PASSED tests/test_openapi.py::test_period_enum_matches_the_implementation
@@ -65,4 +84,4 @@ PASSED tests/test_trend_and_ratios.py::test_zero_denominators_are_reported_not_r
 PASSED tests/test_trend_and_ratios.py::test_top_pages_returns_ten_rows_ordered_by_page_view
 PASSED tests/test_trend_and_ratios.py::test_top_pages_breaks_ties_by_route_name
 PASSED tests/test_trend_and_ratios.py::test_top_pages_carries_both_metrics
-64 passed in 1.38s
+82 passed in 2.17s

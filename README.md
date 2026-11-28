@@ -27,7 +27,10 @@ python -m venv .venv
 | `DASH_DATABASE_URL` | SQLAlchemy 连接串 | 内存 SQLite |
 | `DASH_REDIS_URL` | 缓存地址 | 空（不缓存） |
 | `DASH_TOKENS` | 调用方令牌表，JSON：令牌 → {agent, scopes, sites} | 空（全部 401） |
-| `DASH_CACHE_TTL` | 缓存秒数 | 300 |
+| `DASH_TOKENS_FILE` | 同上，改从文件读（与 `DASH_TOKENS` 二选一） | 空 |
+| `DASH_CACHE_TTL` | 缓存秒数（0 至 86400） | 300 |
+
+令牌表在启动时解析一次：字段类型、取值范围、令牌长度（16 至 128）、站点与 scope 的字符集都在这一步校验，不合规直接启动失败并指出出错字段（不回显取值）；进程内只保留令牌的 SHA-256 摘要，请求到达时先校验形状再按摘要查表。文档解析失败不会变成运行期 500。
 
 ### 建表与灌虚构数据
 
@@ -60,21 +63,21 @@ ac1.json auth_coverage=0.6522(300/460) mau_ratio=0.6417(77/120)
 ### 启动
 
 ```bash
-export DASH_TOKENS='{"token-demo":{"agent":"panel-reader","scopes":["dash:read"],"sites":["S-1001"]}}'
+export DASH_TOKENS='{"token-demo-0001":{"agent":"panel-reader","scopes":["dash:read"],"sites":["S-1001"]}}'
 .venv/Scripts/python -m uvicorn app.main:app --port 8000
 ```
 
-服务默认监听 8000 端口。请求示例（`curl -H "Authorization: Bearer token-demo" "$DASH_BASE/api/dash/mini-activity?site_id=S-1001&period=30d"`）。
+服务默认监听 8000 端口。请求示例（`curl -H "Authorization: Bearer token-demo-0001" "$DASH_BASE/api/dash/mini-activity?site_id=S-1001&period=30d"`）。
 
 ### 跑测试
 
 ```bash
 .venv/Scripts/python -m pytest tests -q
-# 64 passed
+# 82 passed
 
 export DASH_TEST_DATABASE_URL="postgresql+psycopg://dash@db-host:5432/dashpanel"
 .venv/Scripts/python -m pytest tests -q
-# 64 passed
+# 82 passed
 ```
 
 ## 二、口径（口径库编码）
@@ -149,7 +152,7 @@ tools/make_fixtures.py     生成虚构 CSV
 tools/handcalc.py          独立手算（不 import 生产代码）
 tools/report_checks.py     生成 docs/checks 下的机器可读日志
 tools/bench.py             延迟基准
-tests/                     64 条 pytest
+tests/                     82 条 pytest（10 个文件）
 docs/openapi/mini-activity.yaml  OpenAPI 片段
 docs/checks/               实测日志
 ```

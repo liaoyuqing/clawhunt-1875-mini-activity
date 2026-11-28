@@ -32,7 +32,7 @@ from app.models import Base  # noqa: E402
 from app.sqlwatch import SqlRecorder  # noqa: E402
 
 TOKENS = {
-    "token-reader": {"agent": "panel-reader", "scopes": ["dash:read"], "sites": ["S-1001", "S-1003", "S-1004"]},
+    "token-reader-0001": {"agent": "panel-reader", "scopes": ["dash:read"], "sites": ["S-1001", "S-1003", "S-1004"]},
 }
 
 
@@ -84,7 +84,7 @@ def main() -> None:
     url = os.environ.get("DASH_TEST_DATABASE_URL", "sqlite+pysqlite:///:memory:")
     app, engine = build(url)
     client = TestClient(app)
-    client.headers.update({"Authorization": "Bearer token-reader"})
+    client.headers.update({"Authorization": "Bearer token-reader-0001"})
 
     payload = client.get("/api/dash/mini-activity", params={"site_id": "S-1001", "period": "30d"}).json()
     data = payload["data"]

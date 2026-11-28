@@ -1,8 +1,9 @@
 """MC-006 acceptance: no raw event table is read while the panel executes."""
 from __future__ import annotations
 
-from sqlalchemy import text
+from sqlalchemy import select, text
 
+from app.models import RawEvent
 from app.sqlwatch import SqlRecorder, tables_in
 
 RAW = "s3_trk_event_raw"
@@ -126,3 +127,40 @@ def test_tables_in_helper_handles_quoted_and_aliased_names():
         "trk_daily_summary",
         "s2_crm_contact",
     }
+
+
+def test_structural_view_catches_a_core_select_on_the_raw_table(app):
+    """Reverse control for the structural view.
+
+    The panel itself never builds such a construct, so the recorder is fed one by
+    hand: SQLAlchemy reports the selected table without any text being scanned,
+    which proves the structural half of the guard is not a no-op.
+    """
+    recorder = SqlRecorder().attach(app.state.engine)
+    try:
+        session = app.state.session_factory()
+        session.execute(select(RawEvent.id).limit(1))
+        session.close()
+    finally:
+        recorder.detach(app.state.engine)
+    assert RAW in recorder.structural
+    assert RAW in recorder.tables
+
+
+def test_text_that_only_mentions_the_raw_table_is_not_counted():
+    """A literal or a comment is data, not a reference."""
+    assert tables_in("SELECT 'from s3_trk_event_raw' AS note FROM trk_daily_summary") == {
+        "trk_daily_summary"
+    }
+    assert tables_in("-- joined with s3_trk_event_raw earlier") == set()
+    assert tables_in("/* s3_trk_event_raw */ SELECT 1") == set()
+    assert tables_in("SELECT * FROM trk_daily_summary WHERE route = 'x from s3_trk_event_raw'") == {
+        "trk_daily_summary"
+    }
+
+
+def test_bound_parameters_carry_no_table_name(reader, app):
+    """The values a request sends are bound, never concatenated into the statement."""
+    recorder = _record(reader, app, {"site_id": "S-1001", "period": "30d"})
+    for statement in recorder.statements:
+        assert "S-1001" not in statement

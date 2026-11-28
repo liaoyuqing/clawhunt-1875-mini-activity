@@ -36,7 +36,9 @@ def get_principal(
     if not authorization or not authorization.lower().startswith("bearer "):
         raise Unauthorized()
     token = authorization.split(" ", 1)[1].strip()
-    principal = settings.principals.get(token)
+    # The look-up is by digest and the shape is checked first, so a hostile header
+    # cannot reach the table with an oversized or oddly encoded value.
+    principal = settings.resolve(token)
     if principal is None:
         raise Unauthorized("unknown API token")
     if REQUIRED_SCOPE not in principal.scopes:

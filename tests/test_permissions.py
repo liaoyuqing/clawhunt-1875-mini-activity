@@ -14,14 +14,14 @@ def test_missing_token_is_rejected(client):
 
 def test_unknown_token_is_rejected(client):
     response = client.get("/api/dash/mini-activity", params=PARAMS,
-                          headers={"Authorization": "Bearer not-a-token"})
+                          headers={"Authorization": "Bearer not-a-token-0001"})
     assert response.status_code == 401
     assert response.json()["code"] == 40301
 
 
 def test_missing_scope_is_forbidden(app):
     with TestClient(app) as scoped:
-        scoped.headers.update({"Authorization": "Bearer token-noscope"})
+        scoped.headers.update({"Authorization": "Bearer token-noscope-0001"})
         response = scoped.get("/api/dash/mini-activity", params=PARAMS)
     assert response.status_code == 403
     assert response.json()["code"] == 40302

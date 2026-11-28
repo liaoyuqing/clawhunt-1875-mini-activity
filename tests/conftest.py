@@ -21,8 +21,8 @@ from app.main import create_app
 from app.models import Base
 
 TOKENS = {
-    "token-reader": {"agent": "panel-reader", "scopes": ["dash:read"], "sites": ["S-1001", "S-1003", "S-1004"]},
-    "token-noscope": {"agent": "panel-guest", "scopes": ["billing:read"], "sites": ["S-1001"]},
+    "token-reader-0001": {"agent": "panel-reader", "scopes": ["dash:read"], "sites": ["S-1001", "S-1003", "S-1004"]},
+    "token-noscope-0001": {"agent": "panel-guest", "scopes": ["billing:read"], "sites": ["S-1001"]},
 }
 
 
@@ -79,7 +79,7 @@ def client(app):
 def reader(app):
     """A client already carrying the read token."""
     with TestClient(app) as test_client:
-        test_client.headers.update({"Authorization": "Bearer token-reader"})
+        test_client.headers.update({"Authorization": "Bearer token-reader-0001"})
         yield test_client
 
 

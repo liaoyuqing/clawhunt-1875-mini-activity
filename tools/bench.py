@@ -38,7 +38,7 @@ def main() -> None:
     session.close()
 
     settings = Settings(database_url=url, redis_url="", cache_ttl=300,
-                        principals={"token-reader": Principal("panel-reader", frozenset({"dash:read"}),
+                        principals={"token-reader-0001": Principal("panel-reader", frozenset({"dash:read"}),
                                                               frozenset({"S-1001", "S-1003", "S-1004"}))})
     app = create_app(settings=settings, engine=engine)
     app.state.cache = NullCache()
@@ -47,7 +47,7 @@ def main() -> None:
     app.dependency_overrides[clock_today] = lambda: ANCHOR
 
     client = TestClient(app)
-    client.headers.update({"Authorization": "Bearer token-reader"})
+    client.headers.update({"Authorization": "Bearer token-reader-0001"})
     samples = []
     for _ in range(30):
         started = time.perf_counter()

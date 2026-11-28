@@ -1,3 +1,11 @@
+tests/test_cache.py: 8
+tests/test_cert_coverage.py: 6
+tests/test_config.py: 15
+tests/test_envelope.py: 6
+tests/test_mau_lineonly.py: 7
+tests/test_no_raw_events.py: 11
+tests/test_openapi.py: 3
+tests/test_period.py: 10
+tests/test_permissions.py: 6
+tests/test_trend_and_ratios.py: 10
 
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-64 tests collected in 0.04s
