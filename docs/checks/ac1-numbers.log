@@ -1,0 +1,7 @@
+backend=sqlite anchor=2026-11-28 site=S-1001 period=30d
+auth_coverage=0.6522(300/460)
+mau_ratio=0.6417(77/120)
+hall_conversion=0.0844(360/4265)
+event_attendance=0.6667(18/27)
+trend_points=30 first=2026-10-30 last=2026-11-28
+hand_oracle auth_coverage=true mau=true

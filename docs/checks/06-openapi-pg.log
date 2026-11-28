@@ -1,0 +1,5 @@
+openapi=3.1.0 title=Member space dashboard — mini-program activity version=1.0.0
+path=/api/dash/mini-activity methods=GET
+path=/healthz methods=GET
+schemas=HTTPValidationError,ValidationError
+params=site_id:query,period:query,authorization:header

@@ -1,0 +1,54 @@
+{
+  "top_pages": [
+    {
+      "route": "/pages/jobs/index",
+      "pv": 12270,
+      "uv": 3086
+    },
+    {
+      "route": "/pages/notice/index",
+      "pv": 12270,
+      "uv": 3086
+    },
+    {
+      "route": "/pages/event/detail",
+      "pv": 3630,
+      "uv": 926
+    },
+    {
+      "route": "/pages/member/index",
+      "pv": 3630,
+      "uv": 926
+    },
+    {
+      "route": "/pages/event/index",
+      "pv": 3510,
+      "uv": 896
+    },
+    {
+      "route": "/pages/kb/index",
+      "pv": 3510,
+      "uv": 896
+    },
+    {
+      "route": "/pages/course/index",
+      "pv": 3270,
+      "uv": 836
+    },
+    {
+      "route": "/pages/hall/detail",
+      "pv": 3270,
+      "uv": 836
+    },
+    {
+      "route": "/pages/company/index",
+      "pv": 2910,
+      "uv": 746
+    },
+    {
+      "route": "/pages/hall/index",
+      "pv": 2910,
+      "uv": 746
+    }
+  ]
+}

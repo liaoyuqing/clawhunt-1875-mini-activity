@@ -1,0 +1,3 @@
+healthz={"code": 0, "message": "ok", "data": {"status": "up"}, "request_id": "health"}
+envelope_keys=code,data,message,request_id
+meta={"site_id": "S-1001", "period": "30d", "window": {"start": "2026-10-30", "end": "2026-11-28", "days": 30}, "metric_version": "2026.11.1", "sources": ["s2_crm_contact", "s2_crm_event_registration", "s2_crm_interaction", "s2_crm_member_company", "trk_daily_summary", "trk_hall_daily", "trk_page_daily"], "cache_hit": false}

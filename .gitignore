@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+_pgdata/
+_pg.log
+.env
+docs/openapi/mini-activity.json

@@ -1,0 +1,10 @@
+table=mem_site columns=8 names=id,site_id,name,org_id,created_at,created_by,updated_at,deleted_at
+table=s2_crm_contact columns=11 names=id,site_id,company_id,display_name,verified_at,status,org_id,created_at,created_by,updated_at,deleted_at
+table=s2_crm_event columns=9 names=id,site_id,title,held_on,org_id,created_at,created_by,updated_at,deleted_at
+table=s2_crm_event_registration columns=11 names=id,site_id,event_id,contact_id,registered_on,attended,org_id,created_at,created_by,updated_at,deleted_at
+table=s2_crm_interaction columns=10 names=id,site_id,company_id,interaction_type,occurred_on,org_id,created_at,created_by,updated_at,deleted_at
+table=s2_crm_member_company columns=10 names=id,site_id,company_code,name,status,org_id,created_at,created_by,updated_at,deleted_at
+table=s3_trk_event_raw columns=6 names=id,site_id,contact_id,route,event_name,occurred_at
+table=trk_daily_summary columns=6 names=id,site_id,company_id,stat_date,active_contacts,mini_events
+table=trk_hall_daily columns=5 names=id,site_id,stat_date,exposure,conversion
+table=trk_page_daily columns=6 names=id,site_id,route,stat_date,pv,uv

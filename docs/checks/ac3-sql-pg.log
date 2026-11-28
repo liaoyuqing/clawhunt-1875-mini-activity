@@ -1,0 +1,16 @@
+stmt#1 shape=SELECT SELECT count(s2_crm_contact.id) AS count_1, count(s2_crm_contact.verified_at) AS count_2 
+stmt#2 shape=SELECT SELECT s2_crm_member_company.id, s2_crm_member_company.company_code 
+stmt#3 shape=SELECT SELECT trk_daily_summary.company_id, sum(trk_daily_summary.active_contacts) AS sum_1, sum(trk_daily_summary.mini_events)
+stmt#4 shape=SELECT SELECT DISTINCT s2_crm_member_company.company_code 
+stmt#5 shape=SELECT SELECT s2_crm_member_company.company_code 
+stmt#6 shape=SELECT SELECT s2_crm_member_company.id, s2_crm_member_company.company_code 
+stmt#7 shape=SELECT SELECT trk_daily_summary.company_id, sum(trk_daily_summary.active_contacts) AS sum_1, sum(trk_daily_summary.mini_events)
+stmt#8 shape=SELECT SELECT DISTINCT s2_crm_member_company.company_code 
+stmt#9 shape=SELECT SELECT trk_daily_summary.stat_date, sum(trk_daily_summary.active_contacts) AS sum_1, count(distinct(trk_daily_summary.co
+stmt#10 shape=SELECT SELECT trk_daily_summary.company_id, trk_daily_summary.stat_date 
+stmt#11 shape=SELECT SELECT s2_crm_member_company.company_code, s2_crm_interaction.occurred_on 
+stmt#12 shape=SELECT SELECT sum(trk_hall_daily.exposure) AS sum_1, sum(trk_hall_daily.conversion) AS sum_2 
+stmt#13 shape=SELECT SELECT count(s2_crm_event_registration.id) AS count_1, sum(CASE WHEN (s2_crm_event_registration.attended IS true) THEN %
+stmt#14 shape=SELECT SELECT trk_page_daily.route, sum(trk_page_daily.pv) AS sum_1, sum(trk_page_daily.uv) AS sum_2 
+statements=14 tables=s2_crm_contact,s2_crm_event_registration,s2_crm_interaction,s2_crm_member_company,trk_daily_summary,trk_hall_daily,trk_page_daily
+raw_event_table_hits=0

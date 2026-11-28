@@ -1,0 +1,7 @@
+version=2026.11.1 codes=6
+code=MC-001 title=认证覆盖率 unit=ratio callable=app.metrics.calc.cert_coverage
+code=MC-002 title=月活跃会员企业占比 unit=ratio callable=app.metrics.calc.monthly_active
+code=MC-003 title=日活与月活趋势 unit=series callable=app.metrics.calc.trend
+code=MC-004 title=资源大厅转化率 unit=ratio callable=app.metrics.calc.hall_conversion
+code=MC-005 title=活动报名到场率 unit=ratio callable=app.metrics.calc.event_attendance
+code=MC-006 title=访问量前 10 页面 unit=list callable=app.metrics.calc.top_pages

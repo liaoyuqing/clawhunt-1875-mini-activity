@@ -1,0 +1,207 @@
+openapi: 3.1.0
+info:
+  title: Member space dashboard - mini-program activity panel
+  version: 1.0.0
+  description: >-
+    Aggregation endpoint of the admin dashboard panel. One call returns the six
+    blocks of the mini-program activity view: certification coverage, monthly
+    active member companies, the daily trend, the resource-hall conversion, the
+    event attendance rate and the ten busiest pages.
+servers:
+  - url: https://dashboard.internal.example
+    description: Deployment specific; the service itself reads its port from the environment
+paths:
+  /api/dash/mini-activity:
+    get:
+      operationId: getMiniActivityPanel
+      summary: Read the mini-program activity panel of one site
+      parameters:
+        - name: site_id
+          in: query
+          required: true
+          schema:
+            type: string
+            examples: [S-1001]
+        - name: period
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [7d, 30d, 90d]
+            default: 30d
+        - name: Authorization
+          in: header
+          required: true
+          schema:
+            type: string
+            description: Bearer token with the dash scope
+      responses:
+        "200":
+          description: Envelope with the six blocks
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+        "401":
+          description: Missing or unknown bearer token; code 40301
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "403":
+          description: Missing scope (40302) or site outside the caller scope (40303)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "422":
+          description: Unknown period token; code 42201
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+components:
+  schemas:
+    Envelope:
+      type: object
+      required: [code, message, data, request_id]
+      properties:
+        code:
+          type: integer
+          examples: [0]
+        message:
+          type: string
+          examples: [ok]
+        request_id:
+          type: string
+        data:
+          $ref: "#/components/schemas/Panel"
+    ErrorEnvelope:
+      type: object
+      required: [code, message, data, request_id]
+      properties:
+        code:
+          type: integer
+          examples: [40303]
+        message:
+          type: string
+        data:
+          type: "null"
+        request_id:
+          type: string
+    Ratio:
+      type: object
+      required: [code, value, numerator, denominator, unit]
+      properties:
+        code:
+          type: string
+          examples: [MC-001]
+        value:
+          type: [number, "null"]
+          description: Rounded half up to four decimals, or null when the denominator is zero
+        numerator:
+          type: integer
+        denominator:
+          type: integer
+        unit:
+          type: string
+          examples: [ratio]
+        note:
+          type: string
+    Panel:
+      type: object
+      required:
+        - cert_coverage
+        - monthly_active
+        - activity_sources
+        - trend
+        - hall_conversion
+        - event_attendance
+        - top_pages
+        - meta
+      properties:
+        cert_coverage:
+          allOf:
+            - $ref: "#/components/schemas/Ratio"
+            - description: MC-001, verified contacts over all contacts in scope
+        monthly_active:
+          allOf:
+            - $ref: "#/components/schemas/Ratio"
+            - description: MC-002, member companies with mini-program or offline contact
+              properties:
+                members:
+                  type: array
+                  items:
+                    type: string
+        activity_sources:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+              enum: [mini_program, crm_offline]
+        trend:
+          type: array
+          items:
+            type: object
+            required: [date, dau, mau]
+            properties:
+              date:
+                type: string
+                format: date
+              dau:
+                type: integer
+              mau:
+                type: integer
+        hall_conversion:
+          $ref: "#/components/schemas/Ratio"
+        event_attendance:
+          allOf:
+            - $ref: "#/components/schemas/Ratio"
+            - properties:
+                attended:
+                  type: integer
+                registered:
+                  type: integer
+        top_pages:
+          type: array
+          maxItems: 10
+          items:
+            type: object
+            required: [route, pv, uv, rank]
+            properties:
+              route:
+                type: string
+              pv:
+                type: integer
+              uv:
+                type: integer
+              rank:
+                type: integer
+        meta:
+          type: object
+          required: [site_id, period, window, metric_version, sources, cache_hit]
+          properties:
+            site_id:
+              type: string
+            period:
+              type: string
+            window:
+              type: object
+              properties:
+                start:
+                  type: string
+                  format: date
+                end:
+                  type: string
+                  format: date
+                days:
+                  type: integer
+            metric_version:
+              type: string
+            sources:
+              type: array
+              items:
+                type: string
+            cache_hit:
+              type: boolean
